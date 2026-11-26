@@ -58,10 +58,10 @@ _NOMES = {'RP': "')'", 'LP': "'('", 'ID': 'uma variável'}
 
 
 def _separar_v(lex):
-    """'v' isolado é o conectivo OU; 'PvQ' também é lido como P v Q."""
+    """'v' isolado é o conectivo OU; 'PvQ' e 'pvq' também são lidos como P v Q."""
     if lex == 'v':
         return [('OR', 'v')]
-    if re.fullmatch(r"[A-Z][0-9']*(v[A-Z][0-9']*)+", lex):
+    if re.fullmatch(r"[A-Za-uw-z][0-9']*(v[A-Za-uw-z][0-9']*)+", lex):
         out = []
         for k, parte in enumerate(lex.split('v')):
             if k:

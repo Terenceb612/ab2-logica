@@ -9,7 +9,8 @@ Tradução baseada em regras (padrões da língua portuguesa), sem uso de rede/L
     "ou A ou B" / "A ou B"          A ∨ B
     "A e B" / "A, mas B"            A ∧ B
     "nem A nem B"                   ¬A ∧ ¬B
-    "não é verdade que A" / "não A" ¬A
+    "não é verdade que A e B"       ¬(A ∧ B)   (nega a frase inteira)
+    "não A"                         ¬A
     "... não ..." no meio da frase  ¬(frase sem o "não")
 A conclusão é a frase que começa com "portanto", "logo", "então", "assim",
 "consequentemente", "por isso", "conclui-se que" (ou ", logo ..." no meio da frase).
@@ -56,6 +57,11 @@ class Tradutor:
     def sentenca(self, s):
         s = _limpar(s)
 
+        # "não é verdade que" nega a frase inteira: ¬(A ∧ B), e não ¬A ∧ B
+        m = re.match(r'(não é verdade que|não é o caso que|é falso que)\s+', s)
+        if m:
+            return Not(self.sentenca(s[m.end():]))
+
         m = re.search(r',?\s+se e somente se\s+', s)
         if m:
             return Iff(self.sentenca(s[:m.start()]), self.sentenca(s[m.end():]))
@@ -88,7 +94,7 @@ class Tradutor:
         if len(partes) > 1:
             return reduce(And, [self.sentenca(p) for p in partes])
 
-        m = re.match(r'(não é verdade que|não é o caso que|é falso que|não)\s+', s)
+        m = re.match(r'não\s+', s)
         if m:
             return Not(self.sentenca(s[m.end():]))
 

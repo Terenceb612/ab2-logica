@@ -21,6 +21,9 @@
 | 8 | IA | Escreveu `testes.py`, que compara FNC, FND, equivalência, SAT e dedução com a tabela verdade em 400 fórmulas aleatórias. |
 | 9 | IA | Problemas encontrados nos testes: (a) o teste de "imprimir e ler de volta" era estrito demais (`A ∨ (B ∨ C)` sai como `A ∨ B ∨ C`) e passou a comparar por equivalência; (b) fórmulas com muitos `↔` aninhados explodem na Distributiva, então foi criado um limite de 3000 passos com aviso. |
 | 10 | IA | Escreveu o README e este registro. |
+| 11 | Aluno | Pediu a criação do repositório Git e decidiu que ele seria **privado** e se chamaria `ab2-logica`. A IA criou o repositório e fez o envio. |
+| 12 | Aluno | Pediu uma **segunda revisão** completa do código. |
+| 13 | IA | Na revisão, testou casos de borda e achou dois defeitos: (a) `pvq` (minúsculo, sem espaços) era lido como uma única variável; (b) "não é verdade que A e B" era traduzido como `¬A ∧ B` em vez de `¬(A ∧ B)`. Os dois foram corrigidos e os testes rodados de novo. |
 
 ## Decisões de projeto e justificativas
 
@@ -31,7 +34,18 @@
 
 ## Contribuições
 
-- **Aluno:** definição do problema, enunciado, escolhas de linguagem e de método de tradução, revisão e execução do sistema.
-- **IA:** proposta de arquitetura, código, testes automáticos e documentação.
+- **Aluno:** definição do problema, enunciado, escolhas de projeto (linguagem, tradução por regras, repositório privado), pedido e direção da revisão, revisão e testes manuais (seção abaixo).
+- **IA:** proposta de arquitetura, código, testes automáticos, correções apontadas na revisão e documentação.
 
-*(Aluno: complete aqui com suas próprias revisões, testes e alterações, e com o que aprendeu ao estudar o código.)*
+## Revisão e testes feitos pelo aluno
+
+*(Preencher depois de executar. Marque com [x] e anote o que observou.)*
+
+- [ ] Rodei `python3 testes.py` e todos os testes passaram.
+- [ ] Rodei `python3 questao1.py --demo` e conferi à mão pelo menos uma FNC e uma FND.
+- [ ] Testei a equivalência com exemplos do caderno/sala: ...
+- [ ] Rodei `python3 questao2.py --demo` e conferi as provas de dedução natural.
+- [ ] Testei a tradução com argumentos da lista de exercícios: ...
+- [ ] Li o código de cada módulo e sei explicar: parser, FNC canônica, DPLL, busca da dedução natural, Teoremas 1 e 2.
+- Alterações que fiz por conta própria: ...
+- O que aprendi / dificuldades: ...

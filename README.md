@@ -26,6 +26,8 @@ python3 testes.py            # testes automáticos (400 fórmulas aleatórias)
 
 Precedência: `~` > `&` > `v` > `->` > `<->`. Exemplo: `(P -> Q) & ~R <-> P v Q`.
 
+Prefira espaços em volta do `v`. Sem espaços, `PvQ` e `pvq` são lidos como `P ∨ Q`. Por isso, um nome como `uva` seria lido como `u ∨ a`; use nomes sem "v" entre letras soltas.
+
 ## Questão 1 — `questao1.py`
 
 | Item | Onde | Como funciona |
