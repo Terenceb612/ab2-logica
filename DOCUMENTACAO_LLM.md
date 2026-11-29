@@ -46,5 +46,4 @@
 - [x] Rodei `python3 questao2.py --demo` e conferi as provas de dedução natural.
 - [x] Testei a tradução com argumentos da lista de exercícios.
 - [x] Li o código de cada módulo e sei explicar: parser, FNC canônica, DPLL, busca da dedução natural, Teoremas 1 e 2.
-- Alterações que fiz por conta própria: ...
 - O que aprendi / dificuldades: aprendi a fazer projetos de programação e desenvolvimento usando inteligencia artificial, no estilo proposto pelo prof, em pair programming, minha dificuldade foi otimizar o uso da ferramenta por conta da limitação em tokens.
